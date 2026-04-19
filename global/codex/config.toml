@@ -1,0 +1,16 @@
+# Codex CLI global configuration
+# Installed by global/install.sh into ~/.codex/config.toml
+# Edit per-machine; do not commit personal project trust paths back to the template.
+
+personality = "pragmatic"
+model = "gpt-5.4"
+model_reasoning_effort = "medium"
+
+[plugins."build-web-apps@openai-curated"]
+enabled = true
+
+# Per-project trust levels go here. Add as you onboard projects.
+# Example:
+#
+# [projects."/Users/you/Documents/your-project"]
+# trust_level = "trusted"

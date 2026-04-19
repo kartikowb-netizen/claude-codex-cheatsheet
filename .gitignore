@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Personal overrides (template instances may be tracked, but not the working file)
+.claude/settings.local.json
+
+# Test artifacts from local smoke tests
+/test-output/
+/tmp/
+
+# Backup folders created by install scripts (in case someone runs them inside the repo)
+~/.claude.backup-*/
+~/.codex.backup-*/
+
+# Excalidraw main.js downloaded by setup-vault.sh (8MB, not in git per upstream convention)
+project-template/wiki/.obsidian/plugins/obsidian-excalidraw-plugin/main.js
+
+# Local test artifacts
+docs/

@@ -1,0 +1,60 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/session-start.sh",
+            "timeout": 5000
+          },
+          {
+            "type": "prompt",
+            "prompt": "If a wiki/ folder exists in the current directory, the SessionStart command above has surfaced wiki/wiki/hot.md. Silently restore that context. Do not re-summarize it. Do not announce that you read it. Just have the context available for the user's first message."
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Hook-injected context does not survive context compaction. If wiki/wiki/hot.md exists in the current directory, silently re-read it now to restore the hot cache. Do not announce this."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/format-on-edit.sh \"$CLAUDE_FILE\"",
+            "timeout": 8000
+          },
+          {
+            "type": "command",
+            "command": "[ -d .git ] && git add wiki/ wiki/.raw/ 2>/dev/null && (git diff --cached --quiet || git commit -m \"wiki: auto-commit $(date '+%Y-%m-%d %H:%M')\" 2>/dev/null) || true",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -d wiki ] && [ -d .git ] && git diff --name-only HEAD 2>/dev/null | grep -q '^wiki/' && echo 'WIKI_CHANGED: Wiki pages were modified this session. Update wiki/wiki/hot.md with a brief summary of what changed (under 500 words). Use the format: ## What we worked on / ## Decisions made / ## Files touched / ## Open questions / ## Next step. Keep it factual. Overwrite the file completely. It is a cache, not a journal.' || true",
+            "timeout": 3000
+          }
+        ]
+      }
+    ]
+  }
+}

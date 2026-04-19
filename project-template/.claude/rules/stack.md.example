@@ -1,0 +1,34 @@
+# Stack Rules — <Project Name>
+
+> Example: Python 3.11 / FastAPI / SQLAlchemy 2.0 / Pydantic v2.
+> Replace this with your stack. Delete sections that don't apply.
+
+## Backend (Python / FastAPI example)
+
+- Python 3.11+. Use modern syntax (`match` / `case`, union types `X | Y`, `from __future__ import annotations` only if needed).
+- FastAPI routes are **thin**: validate input, call the service, return a response envelope. No business logic.
+- Pydantic v2 strict mode. Use `model_config = ConfigDict(strict=True)`.
+- SQLAlchemy 2.0 declarative style with `mapped_column`. No legacy `Column(...)` patterns.
+- Primary keys: UUIDs with server defaults (`server_default=text("gen_random_uuid()")`).
+- Timestamps: `DateTime(timezone=True)`, server-default `now()`.
+- JSON columns: `_json` suffix, `JSONB` type.
+- Foreign keys named exactly as the PK they reference.
+- Logging: `structlog`, structured key-value pairs, never `print()`.
+
+## Frontend (React example)
+
+- TypeScript strict mode. No `any`. Prefer `interface` for object shapes.
+- Functional components only.
+- Path aliases: `@/components/*`, `@/api/*`, `@/lib/*`.
+- API client functions live in `src/api/<resource>.ts`, one file per resource.
+- Data fetching: TanStack Query (`useQuery`, `useMutation`).
+- Forms: React Hook Form + Zod schema.
+- UI components: from `src/components/ui/` (shadcn/ui if used).
+- Response envelope shape: `{ status, data, meta, errors }`.
+
+## Migrations
+
+- Every schema change goes through Alembic (or your project's migration tool). One logical change per migration.
+- Migrations are immutable — never edit a committed migration. Write a new one to fix.
+- Reversible: every `upgrade()` has a correct `downgrade()`.
+- Schema and data migrations stay in **separate files**.

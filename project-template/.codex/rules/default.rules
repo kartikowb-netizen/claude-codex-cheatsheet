@@ -1,0 +1,49 @@
+# Codex sandbox allowlist — generic starter set.
+# Customize per project. Add commands you want Codex to run without prompting.
+# Format: prefix_rule(pattern=[...], decision="allow" | "deny")
+
+# Read-only inspection
+prefix_rule(pattern=["ls"], decision="allow")
+prefix_rule(pattern=["cat"], decision="allow")
+prefix_rule(pattern=["head"], decision="allow")
+prefix_rule(pattern=["tail"], decision="allow")
+prefix_rule(pattern=["wc"], decision="allow")
+prefix_rule(pattern=["find"], decision="allow")
+prefix_rule(pattern=["grep"], decision="allow")
+prefix_rule(pattern=["rg"], decision="allow")
+
+# Git read-only
+prefix_rule(pattern=["git", "status"], decision="allow")
+prefix_rule(pattern=["git", "log"], decision="allow")
+prefix_rule(pattern=["git", "diff"], decision="allow")
+prefix_rule(pattern=["git", "show"], decision="allow")
+prefix_rule(pattern=["git", "branch"], decision="allow")
+
+# Test runners
+prefix_rule(pattern=["pytest"], decision="allow")
+prefix_rule(pattern=["python", "-m", "pytest"], decision="allow")
+prefix_rule(pattern=["npm", "test"], decision="allow")
+prefix_rule(pattern=["npm", "run", "test"], decision="allow")
+prefix_rule(pattern=["go", "test"], decision="allow")
+
+# Linters / formatters / type checkers
+prefix_rule(pattern=["ruff"], decision="allow")
+prefix_rule(pattern=["prettier"], decision="allow")
+prefix_rule(pattern=["eslint"], decision="allow")
+prefix_rule(pattern=["pyright"], decision="allow")
+prefix_rule(pattern=["mypy"], decision="allow")
+prefix_rule(pattern=["tsc"], decision="allow")
+prefix_rule(pattern=["npx", "tsc"], decision="allow")
+
+# Docker (read-only inspection only — exec/run is project-specific, add as needed)
+prefix_rule(pattern=["docker", "ps"], decision="allow")
+prefix_rule(pattern=["docker", "logs"], decision="allow")
+prefix_rule(pattern=["docker", "compose", "ps"], decision="allow")
+prefix_rule(pattern=["docker", "compose", "logs"], decision="allow")
+
+# Hard denies
+prefix_rule(pattern=["rm", "-rf"], decision="deny")
+prefix_rule(pattern=["sudo"], decision="deny")
+prefix_rule(pattern=["git", "push", "--force"], decision="deny")
+prefix_rule(pattern=["git", "push", "-f"], decision="deny")
+prefix_rule(pattern=["git", "reset", "--hard"], decision="deny")
